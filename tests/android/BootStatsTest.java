@@ -69,6 +69,16 @@ public class BootStatsTest {
         withDisplay.add("/bin/test");
         if (BootStats.takeCarPlay(withDisplay))
             throw new AssertionError("a custom guest command may not enable CarPlay");
+        java.util.List<String> optOut = new java.util.ArrayList<>(java.util.Arrays.asList(
+                "--serial", display, "--no-carplay", "--carplay"));
+        if (BootStats.optionWidth("--no-carplay") != 1 || !BootStats.takeNoCarPlay(optOut)
+                || !optOut.equals(java.util.Arrays.asList("--serial", display, "--carplay"))
+                || BootStats.takeNoCarPlay(optOut))
+            throw new AssertionError("consume only the standalone CarPlay opt-out");
+        java.util.List<String> customGuest = new java.util.ArrayList<>(java.util.Arrays.asList(
+                "--no-carplay", "/bin/test"));
+        if (BootStats.takeNoCarPlay(customGuest))
+            throw new AssertionError("a custom guest command may not consume the CarPlay opt-out");
         String iap = "--carplay-bluetooth";
         java.util.List<String> opts = new java.util.ArrayList<>(java.util.Arrays.asList(
                 "--serial", iap, "--keyboard", "0", "1", "2", "3", "4", iap, "/bin/test", iap));

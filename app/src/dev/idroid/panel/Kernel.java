@@ -150,8 +150,12 @@ final class Kernel {
         File home = home(c);
         Device device = Device.current(c);
         java.util.List<String> extra = safe ? java.util.Collections.emptyList() : lines(new File(home, "ikernel.args"));
-        boolean carPlay = BootStats.takeCarPlay(extra);
+        // Custom build: wireless CarPlay display is enabled by default on regular iPhone
+        // boots. --no-carplay disables it, and --carplay-bluetooth alone stays Bluetooth-only.
+        boolean noCarPlay = BootStats.takeNoCarPlay(extra);
+        boolean carPlayRequested = BootStats.takeCarPlay(extra);
         boolean wirelessIap = BootStats.takeCarPlayBluetooth(extra);
+        boolean carPlay = !noCarPlay && (carPlayRequested || !wirelessIap);
         if (device != Device.PHONE) extra = BootStats.withoutPhonePackageFlags(extra);
         java.util.List<String> decoders = takeDecoderOptions(extra, device == Device.MAC);
         String customSerial = serial(c);

@@ -55,7 +55,8 @@ final class BootStats {
     // values take. The input-device options (--keyboard, --mouse, --gamepad) take six values.
     static int optionWidth(String arg) {
         if ("--keyboard".equals(arg) || "--mouse".equals(arg) || "--gamepad".equals(arg)) return 7;
-        if ("--direct-lookup".equals(arg) || "--carplay-bluetooth".equals(arg) || "--carplay".equals(arg)) return 1;
+        if ("--direct-lookup".equals(arg) || "--carplay-bluetooth".equals(arg) || "--carplay".equals(arg)
+                || "--no-carplay".equals(arg)) return 1;
         return "--no-qos-nice".equals(arg) || "--sileo".equals(arg)
                 || "--tweaks".equals(arg) || decoderFlag(arg) || "--pacga-trap".equals(arg)
                 || "--home-cores".equals(arg) || "--adaptive-phase".equals(arg)
@@ -70,6 +71,11 @@ final class BootStats {
 
     static boolean takeCarPlay(java.util.List<String> args) {
         return takeFlag(args, "--carplay");
+    }
+
+    // Custom build: a regular iPhone boot enables CarPlay by default; --no-carplay turns it off.
+    static boolean takeNoCarPlay(java.util.List<String> args) {
+        return takeFlag(args, "--no-carplay");
     }
 
     private static boolean takeFlag(java.util.List<String> args, String flag) {
