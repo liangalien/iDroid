@@ -7,18 +7,17 @@ register only the `avc1` encoder.
 
 ## Wireless setup
 
-This experimental path is enabled by default on a regular iPhone14,7
-boot in this customized build; pass `--no-carplay` in `files/ikernel.args`
-to turn it off. Use Android 16 or later with a regular iPhone14,7 guest on 24B156. The receiver must already be
+This experimental path is off by default. Use Android 16 or later with
+a regular iPhone14,7 guest on 24B156. The receiver must already be
 paired with Android and support Wireless iAP, a WPA2 access point and
 an IPv4 CarPlay session. Authentication remains between the guest and
 the receiver. No accessory credentials are provided by this project.
 
 1. Build the VideoToolbox encoder plug-in (`scripts/build-airplay.sh`)
-   before packing the APK. No boot option is needed: a regular iPhone
-   boot enables CarPlay automatically. Safe mode, custom programs, iPad
-   and Mac boots do not start a display. For Bluetooth alone use
-   `--carplay-bluetooth` instead; `--no-carplay` disables the default.
+   before packing the APK. Add a line containing `--carplay` to the
+   phone's `files/ikernel.args`, preserving other options. Restart the
+   guest. Safe mode, custom programs, iPad and Mac boots do not start a
+   display. For Bluetooth alone use `--carplay-bluetooth` instead.
 2. Enable Bluetooth and Wi-Fi on Android. Allow Nearby devices and
    precise location while using the app, and turn on location services
    so Android can provide the network identity to the guest. A VPN can
@@ -35,8 +34,8 @@ the receiver. No accessory credentials are provided by this project.
 
 To reconnect, reopen the guest Bluetooth page and start a fresh request
 on the receiver. To leave the local network, turn off Wi-Fi in the guest
-or shut down the guest. To disable the experiment, add `--no-carplay` to `files/ikernel.args` and
-restart the guest. An unavailable encoder disables the display for
+or shut down the guest. To disable the experiment, remove the option
+and restart the guest. An unavailable encoder disables the display for
 that boot and produces a warning in the app log.
 
 For troubleshooting, check for `Requested head unit Wi-Fi` and
